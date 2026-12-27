@@ -202,5 +202,5 @@ The cleanup model is read straight from its file, so macOS can take that memory 
 | Is the history encrypted? | **No.** Turn on FileVault to protect your whole disk. |
 | Does deleting really delete? | The text is overwritten in the file. Backups, such as Time Machine, may still have it. |
 | What does it read on my screen? | Up to 600 characters before the cursor and 40 after, once per dictation. It is not saved. |
-| Does it read passwords? | **No.** Password fields are never read. |
+| Does it read passwords? | **No.** Password fields are never read. What you dictate into one is not saved in the history. |
 | Does it read my code? | **No.** Only file names, in folders you add. |

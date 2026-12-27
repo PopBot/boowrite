@@ -68,6 +68,13 @@ pub fn window_title(id: i32) -> String {
         .unwrap_or_default()
 }
 
+/// Is the cursor in a password box? What goes there must not end up in the history.
+pub fn in_password_box(id: i32) -> bool {
+    // SAFETY: an id that no longer exists only makes the questions below fail.
+    let app = unsafe { AXUIElement::new_application(id) };
+    focused_field(&app).is_some_and(|field| is_password(&field))
+}
+
 /// Empty when the app does not share its text.
 pub fn around_cursor() -> Surroundings {
     let Some(app) = NSWorkspace::sharedWorkspace().frontmostApplication() else {
@@ -83,14 +90,22 @@ pub fn around_cursor() -> Surroundings {
     read(&app).unwrap_or_default()
 }
 
-fn read(app: &AXUIElement) -> Option<Surroundings> {
+fn focused_field(app: &AXUIElement) -> Option<CFRetained<AXUIElement>> {
     // SAFETY: a positive timeout on a valid element.
     unsafe { app.set_messaging_timeout(TIMEOUT) };
     let field = attribute(app, "AXFocusedUIElement")?.downcast::<AXUIElement>().ok()?;
     // SAFETY: as above.
     unsafe { field.set_messaging_timeout(TIMEOUT) };
-    let subrole = attribute(&field, "AXSubrole").and_then(text);
-    if subrole.as_deref() == Some("AXSecureTextField") {
+    Some(field)
+}
+
+fn is_password(field: &AXUIElement) -> bool {
+    attribute(field, "AXSubrole").and_then(text).as_deref() == Some("AXSecureTextField")
+}
+
+fn read(app: &AXUIElement) -> Option<Surroundings> {
+    let field = focused_field(app)?;
+    if is_password(&field) {
         return None;
     }
     let selection = selected(&field)?;
@@ -143,5 +158,17 @@ fn part(field: &AXUIElement, location: isize, length: isize) -> Option<String> {
             field.copy_parameterized_attribute_value(&name, &range, NonNull::from(&mut value));
         let value = CFRetained::from_raw(NonNull::new(value.cast_mut())?);
         (error == AXError::Success).then(|| text(value)).flatten()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    /// Give the process ids of two apps: one with the cursor in a password box, one in a normal box.
+    #[test]
+    #[ignore = "needs two test windows and the Accessibility permission"]
+    fn knows_a_password_box() {
+        let id = |name: &str| std::env::var(name).unwrap().parse().unwrap();
+        assert!(super::in_password_box(id("SECRET_APP")));
+        assert!(!super::in_password_box(id("PLAIN_APP")));
     }
 }

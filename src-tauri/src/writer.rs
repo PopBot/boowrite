@@ -60,6 +60,7 @@ pub fn run(app: &AppHandle, models: PathBuf, jobs: Receiver<Job>, events: &Sende
                 continue;
             }
         };
+        let secret = context::in_password_box(target);
         let around = if context::front_app() == target {
             context::around_cursor()
         } else {
@@ -78,7 +79,7 @@ pub fn run(app: &AppHandle, models: PathBuf, jobs: Receiver<Job>, events: &Sende
             Ok(new)
         });
         let text = tags::expand(&text, &tags);
-        if !text.is_empty() {
+        if !text.is_empty() && !secret {
             ui::remember(app, text.trim(), &said);
             let place = context::app_name(target);
             let saved =

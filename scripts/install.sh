@@ -8,7 +8,7 @@
 set -euo pipefail
 
 # The fingerprint of BooWrite's certificate. An app signed by anybody else is refused.
-signer=""
+signer="f4fda48e646fb340389cca2348cfb05a72d27483"
 
 fail() {
   echo "$1" >&2

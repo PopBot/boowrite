@@ -24,8 +24,6 @@ Changing how it works comes after this: see [Settings](SETTINGS.md).
 
 ## Install it
 
-> **There is no release yet.** Until version 0.1.0 is out, only **way 3** works.
-
 | Way | Best if | Takes |
 |---|---|---|
 | [1. One command](#1-one-command) | You are fine with pasting a line in Terminal | One step |

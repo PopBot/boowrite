@@ -182,7 +182,6 @@ rule, and Wayland needs extra work.
 3. Push a tag with the same number, such as `v0.1.0`.
 4. Approve the **release** job on GitHub. It builds, signs and checks the app, and leaves a **draft** release.
 5. Install the draft and test it. Then publish it.
-6. For the first release, remove the "no release yet" notes from `README.md` and `docs/INSTALL.md`.
 
 Every release must be signed with the same certificate, or everybody loses their permissions. It is kept in 1Password. See
 `scripts/make-certificate.sh` for making it, and for adding it to another Mac or GitHub.

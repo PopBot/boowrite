@@ -59,8 +59,6 @@ When idle on Light, it settles at about 1 GB of memory.
 
 ## Get started
 
-> **There is no release yet.** Until version 0.1.0 is out, [build it yourself](docs/INSTALL.md#3-build-it-yourself).
-
 **1. Install it.** Paste this in the Terminal app:
 
 ```bash

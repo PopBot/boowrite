@@ -79,7 +79,8 @@ pub fn run(app: &AppHandle, models: PathBuf, jobs: Receiver<Job>, events: &Sende
             Ok(new)
         });
         let text = tags::expand(&text, &tags);
-        if !text.is_empty() && !secret {
+        // Ask again, because you may have moved to a password box while the AI was busy.
+        if !text.is_empty() && !secret && !context::in_password_box(target) {
             ui::remember(app, text.trim(), &said);
             let place = context::app_name(target);
             let saved =

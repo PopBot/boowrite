@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>BooWrite</title>
+    <link rel="stylesheet" href="main.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <nav aria-label="Pages">
+      <img src="ghost.svg" alt="" width="48" height="48" />
+      <button type="button" data-page="home">Home</button>
+      <button type="button" data-page="history">History</button>
+      <button type="button" data-page="writing">Writing</button>
+      <button type="button" data-page="coding">Coding</button>
+      <button type="button" data-page="shortcuts">Shortcuts</button>
+      <button type="button" data-page="sound">Sound</button>
+      <button type="button" data-page="general">General</button>
+    </nav>
+    <main>
+      <p id="message" class="notice" role="alert" hidden></p>
+
+      <section id="home">
+        <h1>Hold a key. Talk. Done.</h1>
+        <p class="lead">Your voice never leaves this computer.</p>
+        <p id="clash" class="notice" hidden></p>
+        <ol class="card">
+          <li id="microphone">
+            <span class="mark" aria-hidden="true">1</span>
+            <span><b>Microphone</b>So it can hear you. It only listens while you dictate.</span>
+            <button type="button">Allow</button>
+          </li>
+          <li id="accessibility">
+            <span class="mark" aria-hidden="true">2</span>
+            <span><b>Accessibility</b>So it can notice your shortcut and paste your words.<em class="note" hidden>In Settings, switch on BooWrite. This page updates by itself.</em></span>
+            <button type="button">Open Settings</button>
+          </li>
+          <li id="speech">
+            <span class="mark" aria-hidden="true">3</span>
+            <span><b>Speech model</b><span class="words">Loading…</span></span>
+          </li>
+          <li id="cleanup">
+            <span class="mark" aria-hidden="true">4</span>
+            <span><b>AI cleanup</b><span class="words">Loading…</span></span>
+          </li>
+          <li id="download" hidden>
+            <div class="choose">
+              <fieldset id="pack">
+                <legend>Download the AI models</legend>
+                <label><input type="radio" name="pack" value="light" checked /><span><b>Light: 3.4 GB</b>Fixes mistakes. Best to start with.</span></label>
+                <label><input type="radio" name="pack" value="everything" /><span><b>Everything: 6.2 GB</b>Can also reword and rewrite.</span></label>
+              </fieldset>
+              <p class="why" role="alert"></p>
+              <button type="button" class="get">Download</button>
+            </div>
+            <div class="going">
+              <progress max="1" aria-label="Download"></progress>
+              <span class="words"></span>
+              <button type="button" class="quiet stop">Stop</button>
+            </div>
+          </li>
+        </ol>
+        <h2>Try it here</h2>
+        <p>Click the box, hold <kbd class="talk-key"></kbd>, say something, then let go.</p>
+        <textarea rows="4" aria-label="Try dictating here" placeholder="Your words appear here"></textarea>
+        <p><b>Hands-free:</b> double-tap the key. Tap once to finish. <b>Cancel:</b> press <kbd>Esc</kbd>.</p>
+      </section>
+
+      <section id="history">
+        <h1>History</h1>
+        <p class="lead">Only on this computer. Kept until you delete it.</p>
+        <div class="bar">
+          <input type="search" id="search" placeholder="Search words or apps" aria-label="Search your dictations" />
+          <button type="button" class="quiet" id="delete-all">Delete all</button>
+        </div>
+        <div id="entries"></div>
+        <button type="button" id="more" hidden>Show older</button>
+      </section>
+
+      <section id="writing">
+        <h1>Writing</h1>
+        <fieldset id="level">
+          <legend>How much should it fix?</legend>
+          <label><input type="radio" name="level" value="none" /><span><b>None</b>Exactly what you say</span></label>
+          <label><input type="radio" name="level" value="light" /><span><b>Light</b>Fixes mistakes</span></label>
+          <label><input type="radio" name="level" value="medium" /><span><b>Medium</b>Also rewords</span></label>
+          <label><input type="radio" name="level" value="high" /><span><b>High</b>Rewrites heavily</span></label>
+        </fieldset>
+        <p class="example" id="level-example"></p>
+        <div class="notice" id="extra" hidden>
+          <span class="words"></span>
+          <button type="button" class="get">Download</button>
+          <button type="button" class="quiet stop">Stop</button>
+        </div>
+        <fieldset id="formality">
+          <legend>How formal should it look?</legend>
+          <label><input type="radio" name="formality" value="formal" /><span><b>Formal</b>Full punctuation</span></label>
+          <label><input type="radio" name="formality" value="casual" /><span><b>Casual</b>Less punctuation</span></label>
+          <label><input type="radio" name="formality" value="very-casual" /><span><b>Very casual</b>No capitals either</span></label>
+        </fieldset>
+        <p class="example" id="formality-example"></p>
+      </section>
+
+      <section id="coding">
+        <h1>Coding</h1>
+        <p class="lead">Say “tag” and a file name. It becomes a link your coding tool can open.</p>
+        <p class="example">“Tag settings dot rs” → @src/settings.rs
+“Tag voice lib dot rs” → @crates/voice/src/lib.rs</p>
+        <h2>Your projects</h2>
+        <p>Add the folder you open in your editor or terminal. Only file names are read, never what is inside.</p>
+        <div class="card" id="projects"></div>
+        <button type="button" id="add-project">Add a folder</button>
+        <div class="card" id="tag-more">
+          <label class="row" for="tagEveryFile">
+            <span><b>Tag without saying “tag”</b>In coding apps, any full name such as “settings dot rs” becomes a link.</span>
+            <input type="checkbox" role="switch" id="tagEveryFile" />
+          </label>
+        </div>
+      </section>
+
+      <section id="shortcuts">
+        <h1>Shortcuts</h1>
+        <p class="lead">Click Change, then press the keys you want.</p>
+        <div class="card">
+          <div class="row shortcut" data-purpose="talk">
+            <span><b>Hold to talk</b>Hold it, speak, let go. Double-tap for hands-free.<em class="note" role="status"></em></span>
+            <kbd></kbd>
+            <button type="button" class="change">Change</button>
+            <button type="button" class="quiet clear" aria-label="Remove the Hold to talk shortcut">✕</button>
+          </div>
+          <label class="row" id="side-row">
+            <span><b>Which side?</b>The other side stays free for normal typing.</span>
+            <select id="side">
+              <option value="">Either side</option>
+              <option value="Left">Left only</option>
+              <option value="Right">Right only</option>
+            </select>
+          </label>
+          <div class="row shortcut" data-purpose="handsFree">
+            <span><b>Hands-free</b>Press to start, press again to finish.<em class="note" role="status"></em></span>
+            <kbd></kbd>
+            <button type="button" class="change">Change</button>
+            <button type="button" class="quiet clear" aria-label="Remove the Hands-free shortcut">✕</button>
+          </div>
+          <div class="row shortcut" data-purpose="pasteLast">
+            <span><b>Paste last transcript</b>Types your last dictation again.<em class="note" role="status"></em></span>
+            <kbd></kbd>
+            <button type="button" class="change">Change</button>
+            <button type="button" class="quiet clear" aria-label="Remove the Paste last transcript shortcut">✕</button>
+          </div>
+          <div class="row shortcut" data-purpose="openSettings">
+            <span><b>Open settings</b>Brings up this window from anywhere.<em class="note" role="status"></em></span>
+            <kbd></kbd>
+            <button type="button" class="change">Change</button>
+            <button type="button" class="quiet clear" aria-label="Remove the Open settings shortcut">✕</button>
+          </div>
+        </div>
+        <p>No app can see every other app's shortcuts. You get a warning about the ones that can be found.</p>
+      </section>
+
+      <section id="sound">
+        <h1>Sound</h1>
+        <div class="card">
+          <label class="row" for="input">
+            <span><b>Microphone</b><span id="input-note"></span></span>
+            <select id="input"></select>
+          </label>
+          <label class="row" for="sounds">
+            <span><b>Start and stop sounds</b>Short tones, so you know it is listening.</span>
+            <input type="checkbox" role="switch" id="sounds" />
+          </label>
+          <label class="row" for="muteOthers">
+            <span><b>Mute other sound while you talk</b>Music and videos go quiet, then come back.</span>
+            <input type="checkbox" role="switch" id="muteOthers" />
+          </label>
+        </div>
+      </section>
+
+      <section id="general">
+        <h1>General</h1>
+        <fieldset id="theme">
+          <legend>Colors</legend>
+          <label><input type="radio" name="theme" value="system" /><span><b>Automatic</b>Same as your system</span></label>
+          <label><input type="radio" name="theme" value="light" /><span><b>Light</b></span></label>
+          <label><input type="radio" name="theme" value="dark" /><span><b>Dark</b></span></label>
+        </fieldset>
+        <div class="card">
+          <label class="row" for="login">
+            <span><b>Start with the computer</b>Ready as soon as you sign in.</span>
+            <input type="checkbox" role="switch" id="login" />
+          </label>
+          <label class="row" for="alwaysShowPill">
+            <span><b>Always show the pill</b>When off, it only appears while you dictate.</span>
+            <input type="checkbox" role="switch" id="alwaysShowPill" />
+          </label>
+          <label class="row" for="showInDock">
+            <span><b>Show in the Dock</b>Handy if your menu bar is full.</span>
+            <input type="checkbox" role="switch" id="showInDock" />
+          </label>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

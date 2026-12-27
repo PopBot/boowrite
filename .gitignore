@@ -1,0 +1,5 @@
+/target
+/models
+/src-tauri/gen
+.DS_Store
+target/

@@ -1,0 +1,58 @@
+name: Release
+
+# A tag such as v0.1.0 builds the app, but only after the owner approves it. The result is a draft
+# that nobody else can see until it is published by hand.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build, sign and draft
+    runs-on: macos-26
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The tag matches the version
+        run: |
+          version=$(awk -F '"' '/^version = / {print $2; exit}' Cargo.toml)
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "::error::The tag is $GITHUB_REF_NAME but Cargo.toml says $version"; exit 1; }
+
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+
+      - run: ./scripts/build-mac.sh
+
+      # From here on, only Apple's own tools and our scripts run.
+      - name: Sign with the real certificate
+        env:
+          CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          BOOWRITE_KEYCHAIN: ${{ runner.temp }}/signing.keychain-db
+        run: |
+          trap 'security delete-keychain "$BOOWRITE_KEYCHAIN"' EXIT
+          ./scripts/open-certificate.sh "$BOOWRITE_KEYCHAIN"
+          ./scripts/sign-app.sh
+
+      - run: ./scripts/make-dmg.sh
+
+      # Uses the real install script, so a wrong certificate is caught here and not by people.
+      - name: Install it like a person would
+        run: |
+          mkdir "$RUNNER_TEMP/apps"
+          BOOWRITE_FROM="file://$PWD/target/release/dist" BOOWRITE_TO="$RUNNER_TEMP/apps" ./scripts/install.sh
+
+      - name: Leave a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "BooWrite ${GITHUB_REF_NAME#v}" --generate-notes \
+            target/release/dist/BooWrite.dmg target/release/dist/SHA256SUMS

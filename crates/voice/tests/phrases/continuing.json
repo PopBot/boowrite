@@ -1,0 +1,104 @@
+[
+ {
+  "id": "ask",
+  "before": "Thanks! Can you ",
+  "in": "Send me the report by Friday.",
+  "ok": [
+   "send me the report by Friday?"
+  ]
+ },
+ {
+  "id": "ask-nospace",
+  "before": "Could you",
+  "in": "Take a look at the login page.",
+  "ok": [
+   " take a look at the login page?"
+  ]
+ },
+ {
+  "id": "state",
+  "before": "I think we should ",
+  "in": "Move the meeting to Monday, no, Tuesday.",
+  "ok": [
+   "move the meeting to Tuesday."
+  ]
+ },
+ {
+  "id": "because",
+  "before": "The build failed because",
+  "in": "The the config file is missing.",
+  "ok": [
+   " the config file is missing."
+  ]
+ },
+ {
+  "id": "new-sentence",
+  "before": "All done.",
+  "in": "Let's ship it.",
+  "ok": [
+   " Let's ship it."
+  ]
+ },
+ {
+  "id": "new-line",
+  "before": "Notes\n",
+  "in": "Call Sam tomorrow.",
+  "ok": [
+   "Call Sam tomorrow."
+  ]
+ },
+ {
+  "id": "list-item",
+  "before": "- Milk\n- ",
+  "in": "Brown rice.",
+  "ok": [
+   "Brown rice.",
+   "Brown rice"
+  ]
+ },
+ {
+  "id": "no-stop",
+  "before": "See you at 4",
+  "in": "Bring the files.",
+  "ok": [
+   ". Bring the files.",
+   " and bring the files.",
+   ", and bring the files.",
+   " bring the files."
+  ]
+ },
+ {
+  "id": "name",
+  "before": "Please ask ",
+  "in": "Rachel about the invoice.",
+  "ok": [
+   "Rachel about the invoice."
+  ]
+ },
+ {
+  "id": "me",
+  "before": "Tomorrow ",
+  "in": "I'm out of office.",
+  "ok": [
+   "I'm out of office."
+  ]
+ },
+ {
+  "id": "where",
+  "before": "Do you know ",
+  "in": "Where the keys are.",
+  "ok": [
+   "where the keys are?"
+  ]
+ },
+ {
+  "id": "code",
+  "before": "Rename the function to ",
+  "in": "fetch user and update the tests.",
+  "ok": [
+   "fetchUser and update the tests.",
+   "fetch user and update the tests.",
+   "fetch_user and update the tests."
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+# Build every part for macOS 13. Without this, llama.cpp is built only for the macOS you are on.
+[env]
+CMAKE_OSX_DEPLOYMENT_TARGET = "13.0"
+MACOSX_DEPLOYMENT_TARGET = "13.0"

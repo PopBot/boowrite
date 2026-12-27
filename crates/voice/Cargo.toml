@@ -1,0 +1,26 @@
+[package]
+name = "voice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+cpal = "0.18.2"
+ignore = "0.4.35"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+sha2 = "0.11"
+sherpa-onnx = "2.0.4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+llama-cpp-2 = { version = "0.1.161", features = ["metal"] }
+
+# Vulkan works on NVIDIA and AMD graphics cards.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+llama-cpp-2 = { version = "0.1.161", features = ["vulkan"] }
+
+[dev-dependencies]
+serde_json = "1"

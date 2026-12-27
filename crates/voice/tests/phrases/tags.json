@@ -1,0 +1,8 @@
+[
+{"id":"simple","in":"@settings.rs and change the default theme to dark.","ok":["@settings.rs and change the default theme to dark.","@settings.rs, change the default theme to dark.","In @settings.rs, change the default theme to dark.","Change the default theme to dark in @settings.rs."]},
+{"id":"two","in":"Look at @main.rs, then, um, fix the bug in @recorder.rs.","ok":["Look at @main.rs, then fix the bug in @recorder.rs.","Look at @main.rs, then fix the bug in @recorder.rs"]},
+{"id":"question","in":"Can you explain what @useAuth.tsx does?","ok":["Can you explain what @useAuth.tsx does?","Explain what @useAuth.tsx does."]},
+{"id":"end","in":"Add the new steps to @README.md.","ok":["Add the new steps to @README.md."]},
+{"id":"correct","in":"Open @package.json, no, @Cargo.toml, and bump the version."},
+{"id":"ramble","in":"So what I want is, uh, for you to go into @settings.rs and make the theme dark by default, and then also update the tests in @tags.rs, but please don't touch @main.rs."}
+]

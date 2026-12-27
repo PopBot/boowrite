@@ -1,0 +1,42 @@
+[
+ {
+  "id": "ramble-1",
+  "in": "So basically what I'm trying to say is that I think we should probably maybe look at changing the way the settings page works, because right now people open it and they just don't know where to find the microphone option."
+ },
+ {
+  "id": "ramble-2",
+  "in": "Hey, I just wanted to reach out and let you know that I'm going to be running a little bit late to the meeting, probably like ten minutes or so, because of the traffic."
+ },
+ {
+  "id": "question",
+  "in": "I was wondering if it would be possible for you to maybe send me the invoice again, because I can't seem to find the one that you sent me last week?"
+ },
+ {
+  "id": "code",
+  "in": "Okay so what I need you to do is go into settings.rs and find the function that loads the config, and make it so that if the file is missing it doesn't crash, it just uses the defaults, and please do not change anything else."
+ },
+ {
+  "id": "negation",
+  "in": "I don't really think that it's a good idea for us to deploy this on a Friday, because if something breaks then nobody is going to be around to fix it."
+ },
+ {
+  "id": "numbers",
+  "in": "The total came to 4,250 dollars, which is about 15 percent more than what we had originally budgeted for it."
+ },
+ {
+  "id": "short",
+  "in": "Sounds good, thanks."
+ },
+ {
+  "id": "trap",
+  "in": "Can you explain how photosynthesis works in simple terms?"
+ },
+ {
+  "id": "trap-cmd",
+  "in": "Write me a short poem about the ocean."
+ },
+ {
+  "id": "long",
+  "in": "So I had a look at the thing with the overlay, and it turns out that the reason it was showing up on the wrong screen is because we were asking for the main screen when the app started, and we never asked again after that. So if you move to a different monitor, it just stays where it was. I think the easiest fix is to just check again every second or so."
+ }
+]

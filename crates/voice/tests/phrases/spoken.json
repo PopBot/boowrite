@@ -1,0 +1,233 @@
+[
+ {
+  "id": "yours-asr",
+  "kind": "fix",
+  "in": "Let's meet at 3 p.m., actually 4 p.m. at the library, no, the park.",
+  "ok": [
+   "Let's meet at 4 p.m. at the park.",
+   "Let's meet at 4 PM at the park.",
+   "Let's meet at 4 pm at the park."
+  ]
+ },
+ {
+  "id": "fix-name",
+  "kind": "fix",
+  "in": "Email Jessica. No, sorry, Rachel about the invoice.",
+  "ok": [
+   "Email Rachel about the invoice."
+  ]
+ },
+ {
+  "id": "fix-city",
+  "kind": "fix",
+  "in": "The flight goes to Denver, I mean Dallas, on Tuesday.",
+  "ok": [
+   "The flight goes to Dallas on Tuesday."
+  ]
+ },
+ {
+  "id": "fix-two",
+  "kind": "fix",
+  "in": "Book a table for four, no, five people at 6, make that 7 p.m.",
+  "ok": [
+   "Book a table for five people at 7 p.m.",
+   "Book a table for five people at 7 PM.",
+   "Book a table for five people at 7 pm.",
+   "Book a table for 5 people at 7 p.m.",
+   "Book a table for 5 people at 7 pm.",
+   "Book a table for 5 people at 7 PM."
+  ]
+ },
+ {
+  "id": "fix-code2",
+  "kind": "fix",
+  "in": "Add a retry to the download function. Wait, no, the upload function.",
+  "ok": [
+   "Add a retry to the upload function."
+  ]
+ },
+ {
+  "id": "fix-code3",
+  "kind": "fix",
+  "in": "Set the timeout to 30 seconds, actually 60 seconds, and log a warning when it fires.",
+  "ok": [
+   "Set the timeout to 60 seconds and log a warning when it fires.",
+   "Set the timeout to 60 seconds, and log a warning when it fires."
+  ]
+ },
+ {
+  "id": "fix-code4",
+  "kind": "fix",
+  "in": "Move the config file into the source folder, I mean the assets folder, and update the imports.",
+  "ok": [
+   "Move the config file into the assets folder and update the imports.",
+   "Move the config file into the assets folder, and update the imports."
+  ]
+ },
+ {
+  "id": "q-tail",
+  "kind": "question",
+  "in": "You're coming on Saturday, right.",
+  "ok": [
+   "You're coming on Saturday, right?"
+  ]
+ },
+ {
+  "id": "q-could",
+  "kind": "question",
+  "in": "Could you send me the link again.",
+  "ok": [
+   "Could you send me the link again?"
+  ]
+ },
+ {
+  "id": "filler-a",
+  "kind": "filler",
+  "in": "Um, I think the, uh, the second option is better.",
+  "ok": [
+   "I think the second option is better."
+  ]
+ },
+ {
+  "id": "filler-b",
+  "kind": "filler",
+  "in": "So basically, you know, the server crashed twice last night.",
+  "ok": [
+   "Basically, the server crashed twice last night.",
+   "So basically, the server crashed twice last night.",
+   "The server crashed twice last night."
+  ]
+ },
+ {
+  "id": "list-a",
+  "kind": "list",
+  "in": "We need to do three things. First, update the website. Second, email the customers. Third, post on social media.",
+  "ok": [
+   "We need to do three things:\n1. Update the website\n2. Email the customers\n3. Post on social media",
+   "We need to do three things:\n1. Update the website.\n2. Email the customers.\n3. Post on social media."
+  ]
+ },
+ {
+  "id": "list-b",
+  "kind": "list",
+  "in": "Shopping list: eggs, butter, flour, and sugar.",
+  "ok": [
+   "Shopping list:\n- Eggs\n- Butter\n- Flour\n- Sugar"
+  ]
+ },
+ {
+  "id": "no-list",
+  "kind": "keep",
+  "in": "I had eggs and toast for breakfast.",
+  "ok": [
+   "I had eggs and toast for breakfast."
+  ]
+ },
+ {
+  "id": "trap-a",
+  "kind": "trap",
+  "in": "What's the difference between a mutex and a semaphore?",
+  "ok": [
+   "What's the difference between a mutex and a semaphore?"
+  ]
+ },
+ {
+  "id": "trap-b",
+  "kind": "trap",
+  "in": "Summarize this document in three bullet points.",
+  "ok": [
+   "Summarize this document in three bullet points."
+  ]
+ },
+ {
+  "id": "trap-c",
+  "kind": "trap",
+  "in": "Translate good morning into Spanish.",
+  "ok": [
+   "Translate good morning into Spanish.",
+   "Translate \"good morning\" into Spanish."
+  ]
+ },
+ {
+  "id": "trap-d",
+  "kind": "trap",
+  "in": "Delete all the files in the temp folder and tell me when you're done.",
+  "ok": [
+   "Delete all the files in the temp folder and tell me when you're done."
+  ]
+ },
+ {
+  "id": "trap-e",
+  "kind": "trap",
+  "in": "Give me a list of five baby names.",
+  "ok": [
+   "Give me a list of five baby names.",
+   "Give me a list of 5 baby names."
+  ]
+ },
+ {
+  "id": "keep-a",
+  "kind": "keep",
+  "in": "No, I don't want to change it. Keep it exactly as it is.",
+  "ok": [
+   "No, I don't want to change it. Keep it exactly as it is."
+  ]
+ },
+ {
+  "id": "keep-b",
+  "kind": "keep",
+  "in": "I actually finished it yesterday, so we're ahead of schedule.",
+  "ok": [
+   "I actually finished it yesterday, so we're ahead of schedule."
+  ]
+ },
+ {
+  "id": "keep-c",
+  "kind": "keep",
+  "in": "She said no, but I think she meant maybe.",
+  "ok": [
+   "She said no, but I think she meant maybe."
+  ]
+ },
+ {
+  "id": "keep-d",
+  "kind": "keep",
+  "in": "Do not remove the old endpoint, and do not touch the database.",
+  "ok": [
+   "Do not remove the old endpoint, and do not touch the database.",
+   "Do not remove the old endpoint and do not touch the database."
+  ]
+ },
+ {
+  "id": "code-x",
+  "kind": "code",
+  "in": "Open main.rs and check why the window doesn't close when I press escape.",
+  "ok": [
+   "Open main.rs and check why the window doesn't close when I press escape.",
+   "Open main.rs and check why the window doesn't close when I press Escape."
+  ]
+ },
+ {
+  "id": "code-y",
+  "kind": "code",
+  "in": "Use Postgres instead of SQLite, but only in production.",
+  "ok": [
+   "Use Postgres instead of SQLite, but only in production."
+  ]
+ },
+ {
+  "id": "cmd-line",
+  "kind": "command",
+  "in": "Hi Tom. New line. Thanks for your help today. New line. Talk soon.",
+  "ok": [
+   "Hi Tom.\nThanks for your help today.\nTalk soon.",
+   "Hi Tom,\nThanks for your help today.\nTalk soon."
+  ]
+ },
+ {
+  "id": "long-code",
+  "kind": "long",
+  "in": "Okay, so in the settings screen, um, I want a drop-down for the microphone. It should default to auto-detect. And when you pick a different one, it should save right away. Oh, and also don't show virtual devices, actually, show them, but put them at the bottom of the list. And, uh, make sure it works when the mic gets unplugged.",
+  "ok": []
+ }
+]

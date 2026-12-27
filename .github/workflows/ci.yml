@@ -1,0 +1,82 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: ${{ matrix.check }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: Mistakes
+            run: cargo fmt --check && cargo clippy --workspace --all-targets --locked -- -D warnings
+          - check: Tests
+            run: cargo test --workspace --locked
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: ${{ matrix.run }}
+
+  # Everything a release does, with a certificate that is made here and thrown away.
+  rehearsal:
+    name: Release rehearsal
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: ./scripts/build-mac.sh
+      - name: Sign with a throwaway certificate
+        env:
+          BOOWRITE_KEYCHAIN: ${{ runner.temp }}/signing.keychain-db
+          PASSWORD: only-for-this-test
+        run: |
+          cd "$RUNNER_TEMP"
+          /usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=BooWrite \
+            -addext extendedKeyUsage=critical,codeSigning -addext keyUsage=critical,digitalSignature \
+            -keyout key -out certificate
+          /usr/bin/openssl pkcs12 -export -name BooWrite -inkey key -in certificate -out backup -passout env:PASSWORD
+          signer=$(/usr/bin/openssl x509 -in certificate -noout -fingerprint -sha1 | cut -d = -f 2 | tr -d : | tr 'A-F' 'a-f')
+          export CERTIFICATE="$(base64 -i backup)"
+          cd "$GITHUB_WORKSPACE"
+          ./scripts/open-certificate.sh "$BOOWRITE_KEYCHAIN"
+          ./scripts/sign-app.sh
+          ./scripts/make-dmg.sh
+          sed "s/^signer=.*/signer=\"$signer\"/" scripts/install.sh > "$RUNNER_TEMP/install.sh"
+      - name: Install it like a person would
+        run: |
+          mkdir "$RUNNER_TEMP/apps"
+          export BOOWRITE_FROM="file://$PWD/target/release/dist" BOOWRITE_TO="$RUNNER_TEMP/apps"
+          bash "$RUNNER_TEMP/install.sh"
+          bash "$RUNNER_TEMP/install.sh"
+          codesign -d -r- "$RUNNER_TEMP/apps/BooWrite.app"
+
+  scripts:
+    name: Scripts and notices
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*.sh
+      - run: node --check ui/main.js && node --check ui/pill.js
+      - name: The license list is up to date
+        run: python3 scripts/make-notices.py && git diff --exit-code src-tauri/THIRD-PARTY-LICENSES.txt

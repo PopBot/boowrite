@@ -1,42 +1,12 @@
 # Development
 
-## Build it yourself
-
-**1. Install the tools**
-
-| Tool | Why | How |
-|---|---|---|
-| **Xcode command line tools** | Apple's compiler | `xcode-select --install` |
-| **Rust** (1.94 or newer) | The app is written in it | [rustup.rs](https://rustup.rs) |
-| **CMake and Node.js** | Build llama.cpp and the app bundle | `brew install cmake node` |
-
-**2. Get the code**
-
-```bash
-git clone https://github.com/PopBot/boowrite.git
-```
-
-```bash
-cd boowrite
-```
-
-**3. Build and install**
-
-```bash
-./scripts/build-mac.sh --install
-```
-
-The app downloads its own models. To run the model tests below, also get a copy in this folder (6.2 GB):
+First [build it yourself](INSTALL.md#3-build-it-yourself). The app downloads its own models. To run the model tests below,
+also get a copy in this folder (6.2 GB):
 
 ```bash
 ./scripts/get-models.sh
 ```
 
-> **Your own builds** are not signed with BooWrite's certificate, so macOS asks for the permissions again after each one.
-
----
-
-- [Build it yourself](#build-it-yourself)
 - [Where things are](#where-things-are)
 - [Everyday commands](#everyday-commands)
 - [Test with real models](#test-with-real-models)
@@ -118,15 +88,10 @@ Build and install the app. Quit the running one first.
 ./scripts/build-mac.sh --install
 ```
 
-> **Two tests are skipped on purpose.** They paste into whichever app is in front. Only run
-> `cargo test -p boowrite -- --ignored` if you have read them first.
+> **Three tests are skipped on purpose.** Two paste into whichever app is in front, and one needs special windows. Read
+> them before you run `cargo test -p boowrite -- --ignored`.
 
-### Settings for testing
-
-| Variable | What it does |
-|---|---|
-| `BOOWRITE_MIC` | Uses the microphone with this name |
-| `BOOWRITE_MODELS` | Looks for models in this folder |
+To use other models or another microphone while testing, see [For testing](SETTINGS.md#for-testing).
 
 ## Test with real models
 
@@ -169,7 +134,7 @@ run each one is written at the top of its file.
 | How Medium or High writes | `medium.txt` or `high.txt` | Score the cleanup |
 | What the safety check allows | `check.rs` | Add a test for the case, and score every phrase file |
 | A default setting | `settings.rs` in `src-tauri`, or `shortcut.rs` for keys | |
-| A new setting | `settings.rs`, `ui/main.html`, `ui/main.js` | Check light and dark colors |
+| A new setting | `settings.rs`, `ui/main.html`, `ui/main.js` | Add it to `docs/SETTINGS.md`, and check light and dark colors |
 | Which apps count as coding apps | `mac/context.rs` | |
 
 **Found a bad cleanup?** Add the phrase to a file in `crates/voice/tests/phrases` first, so it stays fixed.
@@ -217,6 +182,7 @@ rule, and Wayland needs extra work.
 3. Push a tag with the same number, such as `v0.1.0`.
 4. Approve the **release** job on GitHub. It builds, signs and checks the app, and leaves a **draft** release.
 5. Install the draft and test it. Then publish it.
+6. For the first release, remove the "no release yet" notes from `README.md` and `docs/INSTALL.md`.
 
 Every release must be signed with the same certificate, or everybody loses their permissions. It is made once, with
 `scripts/make-certificate.sh`.

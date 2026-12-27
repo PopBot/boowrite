@@ -75,3 +75,34 @@ pub fn save(app: &AppHandle, settings: &Settings) -> Result<()> {
     fs::rename(fresh, file)?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_guide_shows_the_real_defaults() {
+        let guide = include_str!("../../docs/SETTINGS.md");
+        let shown = guide.split("```json").nth(1).unwrap().split("```").next().unwrap();
+        let shown: serde_json::Value = serde_json::from_str(shown).unwrap();
+        assert_eq!(shown, serde_json::to_value(Settings::default()).unwrap());
+    }
+
+    #[test]
+    fn what_the_guide_says_you_can_write_is_understood() {
+        let text = r#"{
+            "writing": { "level": "high", "formality": "very-casual" },
+            "shortcuts": { "talk": "AltRight", "handsFree": "Super+Shift+Space", "pasteLast": null },
+            "projects": ["/Users/you/code/my-app"],
+            "theme": "dark"
+        }"#;
+        let read: Settings = serde_json::from_str(text).unwrap();
+        let shortcuts = &read.shortcuts;
+        assert_eq!(shortcuts.talk.as_ref().unwrap().label(), "Right Option");
+        assert_eq!(shortcuts.hands_free.as_ref().unwrap().label(), "Shift + Command + Space");
+        assert_eq!(shortcuts.paste_last, None);
+        // Left out, so it keeps its starting value.
+        assert_eq!(shortcuts.open_settings, Settings::default().shortcuts.open_settings);
+        assert!(read.sounds && read.theme == Theme::Dark);
+    }
+}

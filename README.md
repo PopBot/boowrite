@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#get-started">Get started</a> ·
+  <a href="docs/INSTALL.md">Install</a> ·
   <a href="#use-it">Use it</a> ·
+  <a href="docs/SETTINGS.md">Settings</a> ·
   <a href="docs/HOW-IT-WORKS.md">How it works</a> ·
   <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> ·
   <a href="docs/DEVELOPMENT.md">Development</a>
@@ -58,30 +59,17 @@ When idle on Light, it settles at about 1 GB of memory.
 
 ## Get started
 
-### 1. Install it
+> **There is no release yet.** Until version 0.1.0 is out, [build it yourself](docs/INSTALL.md#3-build-it-yourself).
 
-**The quick way.** Paste this in the Terminal app:
+**1. Install it.** Paste this in the Terminal app:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PopBot/boowrite/main/scripts/install.sh | bash
 ```
 
-It downloads the newest version, checks it, and puts it in Applications. You can [read the script](scripts/install.sh)
-first.
+Or [install it by hand](docs/INSTALL.md#2-by-hand).
 
-**Or by hand:**
-
-1. Download **BooWrite.dmg** from the [newest release](https://github.com/PopBot/boowrite/releases/latest).
-2. Open it, and drag BooWrite to Applications.
-3. Open BooWrite. macOS says it cannot check the app. Click **Done**.
-4. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-
-> **Why the warning?** Apple only checks apps from developers who pay it every year. BooWrite is free and does not. It is
-> signed with its own certificate instead, and all its code is here to read.
-
-### 2. Follow the Home page
-
-It ticks each step when it is done:
+**2. Open BooWrite, and follow the Home page.** It ticks each step when it is done:
 
 | Step | Why |
 |---|---|
@@ -89,9 +77,10 @@ It ticks each step when it is done:
 | **Accessibility** | To notice your shortcut, paste, and read the sentence you are in the middle of. |
 | **AI models** | Click **Download**. Light is 3.4 GB. Everything is 6.2 GB. |
 
-Then use the **Try it here** box on the same page.
+**3. Try it** in the box on the same page.
 
-Stuck? See [Troubleshooting](docs/TROUBLESHOOTING.md).
+📖 **Every step in detail:** [Install and set up](docs/INSTALL.md) · **Every option:** [Settings](docs/SETTINGS.md) ·
+**Stuck?** [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 ## Use it
 
@@ -147,35 +136,25 @@ If no file matches, your words stay as words. Only file **names** are read, neve
 
 ## Your data
 
-Everything is in one folder:
-
-```
-~/Library/Application Support/io.github.popbot.boowrite
-```
-
-| File | What |
-|---|---|
-| `settings.json` | Your choices |
-| `history.db` | Every dictation, as text. Audio is never saved. |
-| `models/` | The AI models |
+Your settings, history and models are in [one folder on your Mac](docs/SETTINGS.md#where-everything-is-kept).
 
 The history is kept until you delete it, and it is **not encrypted**. Anyone who can open your files can read it.
 More in [How it works](docs/HOW-IT-WORKS.md#privacy).
 
 ## Update or remove it
 
-**Update:** quit BooWrite from the ghost menu, then install it again the same way. Your settings, history, models and
-permissions stay.
-
-**Remove:** quit it, then delete the app from Applications and the data folder above. That also deletes your history.
+- **Update:** quit BooWrite from the ghost menu, then install it again the same way. [More](docs/INSTALL.md#update-it)
+- **Remove:** quit it, and move it to the Trash. [How to remove your data too](docs/INSTALL.md#remove-it)
 
 ## More documentation
 
 | Document | Read it to |
 |---|---|
+| [Install and set up](docs/INSTALL.md) | Install, set up, update or remove it |
+| [Settings](docs/SETTINGS.md) | See every option, and where your data is |
 | [How it works](docs/HOW-IT-WORKS.md) | See the parts, with diagrams |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Fix a problem |
-| [Development](docs/DEVELOPMENT.md) | Build it yourself, change the code, or run tests |
+| [Development](docs/DEVELOPMENT.md) | Change the code, or run tests |
 | [Model tests](docs/MODELS.md) | See how the AI models were chosen |
 | [Contributing](CONTRIBUTING.md) | Report a problem or send a change |
 | [Security](SECURITY.md) | Report a security problem |

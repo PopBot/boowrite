@@ -32,7 +32,7 @@ Applications again.
 | "Not enough space" | Free up the amount it says, then try again |
 | "The download was damaged" | Click **Try again**. It starts that model over. |
 | "The download site did not give the file" | Try later. If it stays, open an issue. |
-| "It could not be loaded" | Quit BooWrite, delete the `models` folder in its [data folder](../README.md#your-data), and download again |
+| "It could not be loaded" | Quit BooWrite, delete the `models` folder in its [data folder](SETTINGS.md#where-everything-is-kept), and download again |
 
 ## Building it yourself
 
@@ -114,8 +114,4 @@ messages about models, settings and history.
 
 ### Start with fresh settings
 
-This keeps your history. Quit the app first.
-
-```bash
-mv ~/Library/Application\ Support/io.github.popbot.boowrite/settings.json ~/Desktop/
-```
+This keeps your history. See [The settings file](SETTINGS.md#the-settings-file).

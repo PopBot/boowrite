@@ -59,13 +59,22 @@ If your menu bar is full, macOS may hide the ghost. Press **Control + Option + C
 This happens when you build the app yourself, or go from your own build to a release. macOS sees it as a new app.
 
 1. Quit BooWrite.
-2. Open **System Settings → Privacy & Security → Accessibility**.
+2. Open **System Settings → Privacy & Security**, and then [the right page for your macOS](INSTALL.md#step-2-accessibility).
 3. Select BooWrite and remove it with the minus button.
 4. Open BooWrite and allow it again.
 
 ### "Download the speech model first"
 
 Open the **Home** page and click **Download**. You do not need to restart the app.
+
+### The Accessibility step does not tick
+
+| What you see | Fix |
+|---|---|
+| BooWrite is not on the **Accessibility** page | On macOS 27.3 or newer, the right page is **System & App Protection Override**. [See the steps](INSTALL.md#step-2-accessibility). |
+| A BooWrite window that says **No Items** | You clicked **Choose Apps**. Remove BooWrite with **−**, add it again, and click **Override System Protections**. |
+| macOS asks to **remove BooWrite** when you leave the page | Same cause and same fix. Removing it is safe. |
+| It is in the list, but still not ticked | Quit BooWrite from the ghost menu, and open it again |
 
 ## Talking
 

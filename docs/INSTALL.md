@@ -106,11 +106,58 @@ It only listens while you dictate.
 
 ### Step 2: Accessibility
 
-1. Click **Open Settings**.
-2. Switch on **BooWrite** in the list. macOS may ask for your password or fingerprint.
-3. Go back to BooWrite. The step ticks itself.
+BooWrite needs this to notice your shortcut, paste your words, and read the sentence you are in the middle of.
 
-It needs this to notice your shortcut, paste your words, and read the sentence you are in the middle of.
+In BooWrite, click **Open Settings**. It opens the right page, but Apple has renamed that page twice:
+
+| Your macOS | The page is called |
+|---|---|
+| **27.3 or newer** | **System & App Protection Override** |
+| 27.0 to 27.2 | **Device Control and Data Access** |
+| 26 or older | **Accessibility** |
+
+You can also find it yourself in **System Settings → Privacy & Security**. On 27.3 or newer, skip the other page called
+"Accessibility". It is now only for tools such as screen readers.
+
+**On macOS 27.3 or newer:**
+
+1. On the **System & App Protection Override** page, click **+** under the list.
+2. Pick **BooWrite** under **Recently Requested**. Not there? Click **Choose App…**, and pick it in Applications.
+
+   <img src="images/override-add.png" alt="The menu from the plus button, with BooWrite under Recently Requested" width="200">
+
+3. Click **Override System Protections**, on the left. **Not** the blue **Choose Apps** button.
+
+   <img src="images/override-choose.png" alt="The question from macOS, with an arrow pointing at the Override System Protections button" width="480">
+
+4. macOS lists what an app with this permission **could** do. Read [what BooWrite really does](#what-the-warnings-mean)
+   first. If you agree, click **OK** on all five, and then **Allow System & App Protection Override**.
+
+   | Before: click each **OK** | After: click **Allow**, at the bottom left |
+   |---|---|
+   | <img src="images/override-warnings.png" alt="The macOS warning with five OK buttons. The Allow button is gray." width="330"> | <img src="images/override-allowed.png" alt="The same warning with five red open locks. The Allow button is now red and can be clicked." width="330"> |
+
+5. macOS may ask for your password. After that, BooWrite is in the list, with **Control your entire Mac and all apps**
+   under its name.
+6. Go back to BooWrite. The step ticks itself.
+
+**On older versions:** switch on **BooWrite** in the list, and go back to BooWrite.
+
+#### What the warnings mean
+
+macOS shows the same five warnings for **every** app that needs this permission. There is no smaller one that lets an app
+notice your shortcut and paste. This is what BooWrite does with it:
+
+| The warning | What BooWrite does |
+|---|---|
+| **Read, change, delete and export all your data** | Reads a little text around your cursor, once per dictation, so your words fit in. If you use file tagging, also the window's title. It is not saved or sent. |
+| **View hidden and deleted photos** | Nothing |
+| **View history and browse as you** | Nothing |
+| **Control your Mac, apps and settings** | Presses Command + V to paste your words |
+| **Read and monitor everything** | Notices when your shortcut, Esc, another key or a mouse button is pressed, to know when to start and stop. It does not save what you type. |
+
+You do not have to take our word for it: [the code is public](../src-tauri/src/mac). If you are not comfortable with this,
+click **Cancel**. BooWrite cannot work without it.
 
 ### Steps 3 and 4: the AI models
 
@@ -125,13 +172,24 @@ Pick one, and click **Download**:
 - **Stopped, or lost the connection?** Click the button again. It continues where it stopped.
 - **Took Light, and want more later?** Choose Medium or High on the **Writing** page, and it offers the rest.
 
+### All done
+
+Four ticks mean BooWrite is ready:
+
+<p align="center"><img src="images/home-ready.png" alt="The Home page with all four steps ticked" width="560"></p>
+
+**One not ticked?** See [Troubleshooting](TROUBLESHOOTING.md#starting-up).
+
 ### Try it
 
 1. Click the **Try it here** box on the Home page.
-2. Hold **Option**, and say something.
-3. Let go. Your words appear.
+2. Hold **Option**, and say: *"Um, send me the report by Thursday, no, Friday."*
+3. Let go. This appears:
 
-It works the same in other apps. The app itself lives in the **menu bar**: look for the ghost.
+   <img src="images/try-it.png" alt="The Try it here box, showing: Send me the report by Friday." width="480">
+
+It dropped the "um" and understood that you changed your mind. It works the same in other apps. The app itself lives in
+the **menu bar**: look for the ghost.
 
 ### Good to do next
 

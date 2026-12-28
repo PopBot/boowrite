@@ -75,6 +75,9 @@ Or [install it by hand](docs/INSTALL.md#2-by-hand).
 | **Accessibility** | To notice your shortcut, paste, and read the sentence you are in the middle of. |
 | **AI models** | Click **Download**. Light is 3.4 GB. Everything is 6.2 GB. |
 
+> **On macOS 27.3 or newer,** the Accessibility permission is now called **System & App Protection Override**.
+> [Follow these steps with pictures](docs/INSTALL.md#step-2-accessibility).
+
 **3. Try it** in the box on the same page.
 
 📖 **Every step in detail:** [Install and set up](docs/INSTALL.md) · **Every option:** [Settings](docs/SETTINGS.md) ·

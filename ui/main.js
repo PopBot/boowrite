@@ -376,6 +376,7 @@ function showStatus(status) {
   $("#microphone button").hidden = microphone;
   $("#microphone button").textContent = status.microphone === "denied" ? "Open Settings" : "Allow";
   mark("accessibility", 2, status.accessibility ? "done" : "");
+  document.body.classList.toggle("renamed", status.accessibilityRenamed);
   $("#accessibility button").hidden = status.accessibility;
   if (status.accessibility) $("#accessibility .note").hidden = true;
   engine("speech", 3, status.speech, "It could not be loaded.");

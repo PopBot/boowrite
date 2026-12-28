@@ -27,6 +27,7 @@ const PAGE: u32 = 50;
 pub struct Status {
     microphone: permissions::Microphone,
     accessibility: bool,
+    accessibility_renamed: bool,
     speech: Engine,
     cleanup: Engine,
     clash: Option<&'static str>,
@@ -39,6 +40,7 @@ pub fn status(app: AppHandle) -> Status {
     Status {
         microphone: permissions::microphone(),
         accessibility: permissions::accessibility_allowed(),
+        accessibility_renamed: permissions::accessibility_renamed(),
         speech: state::speech(&app),
         cleanup: state::cleanup(&app),
         clash: clash::running(),

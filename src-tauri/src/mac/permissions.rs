@@ -9,6 +9,7 @@ use objc2_application_services::{
 };
 use objc2_av_foundation::{AVAuthorizationStatus, AVCaptureDevice, AVMediaTypeAudio};
 use objc2_core_foundation::{CFBoolean, CFDictionary};
+use objc2_foundation::{NSOperatingSystemVersion, NSProcessInfo};
 use serde::Serialize;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -54,6 +55,16 @@ pub fn accessibility_allowed() -> bool {
     unsafe { AXIsProcessTrusted() }
 }
 
+/// Since macOS 27.3, Accessibility is called "System & App Protection Override", and apps are added
+/// with a button instead of a switch.
+pub fn accessibility_renamed() -> bool {
+    NSProcessInfo::processInfo().isOperatingSystemAtLeastVersion(NSOperatingSystemVersion {
+        majorVersion: 27,
+        minorVersion: 3,
+        patchVersion: 0,
+    })
+}
+
 /// Add the app to the Accessibility list and open that page in Settings.
 pub fn ask_accessibility() {
     if accessibility_allowed() {
@@ -72,5 +83,18 @@ fn open_settings(page: &str) {
     let address = format!("x-apple.systempreferences:com.apple.preference.security?{page}");
     if let Err(error) = Command::new("/usr/bin/open").arg(address).spawn() {
         eprintln!("could not open System Settings: {error}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn knows_which_name_this_mac_uses() {
+        let version =
+            std::process::Command::new("/usr/bin/sw_vers").arg("-productVersion").output();
+        let version = String::from_utf8(version.unwrap().stdout).unwrap();
+        let mut parts = version.trim().split('.').map(|part| part.parse::<u32>().unwrap());
+        let version = (parts.next().unwrap(), parts.next().unwrap_or(0));
+        assert_eq!(super::accessibility_renamed(), version >= (27, 3));
     }
 }

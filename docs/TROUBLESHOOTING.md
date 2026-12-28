@@ -80,7 +80,7 @@ Open the **Home** page and click **Download**. You do not need to restart the ap
 
 | Problem | Try this |
 |---|---|
-| Holding Option does nothing | Check that **Accessibility** is ticked on the Home page. Hold the key **alone**, with no other key. |
+| Holding Option does nothing | Check that step 2 is ticked on the Home page. Hold the key **alone**, with no other key. |
 | It starts, then cancels | You pressed another key or clicked. That counts as a normal shortcut. |
 | Two apps react to Option | Quit Wispr Flow, or change the key on the **Shortcuts** page |
 | A shortcut does nothing in a password box | macOS blocks many shortcuts there on purpose |
